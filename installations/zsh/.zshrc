@@ -98,7 +98,8 @@ alias xx='exit'
 # function for convenient branch names
 cb() {
   local branch_name="$1"
-  git checkout -b gilly/${branch_name}
+  # git checkout -b gilly/${branch_name}
+  git checkout -b ${branch_name}
 }
 
 
@@ -114,22 +115,29 @@ export FZF_DEFAULT_OPTS='--height 20 --reverse --border --color dark,hl:33,hl+:3
 mkdircd() {
   mkdir -p $1 && cd $1
 }
+
 dev() {
   DIR=`fd . ~/dev -d 1 | fzf` && cd $DIR
 }
+
 switch_tmux_env() {
   SELECTED_ENV=`tmux ls | awk -F ":" '{print $1}' | fzf` && tmux a -t $SELECTED_ENV
 }
+
 switch_branch() {
-  SELECTED_BRANCH=`git branch | fzf | xargs` && git checkout $SELECTED_BRANCH }
+  SELECTED_BRANCH=`git branch | fzf | xargs` && git checkout $SELECTED_BRANCH
+}
+
 npm_run() {
   CHOSEN_SCRIPT=`cat package.json | jq '.scripts | keys | .[]' | grep -v '\[' | grep -v '\]' | fzf`
   npm run ${CHOSEN_SCRIPT:1:-1}
 }
+
 yarn_run() {
   CHOSEN_SCRIPT=`cat package.json | jq '.scripts | keys | .[]' | grep -v '\[' | grep -v '\]' | fzf`
   yarn ${CHOSEN_SCRIPT:1:-1}
 }
+
 gp() {
   git add . && git commit -m "$1" && git push
 }
