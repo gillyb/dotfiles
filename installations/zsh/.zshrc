@@ -235,5 +235,12 @@ if [ -f '/Users/gilly/dev/tempo-detections/google-cloud-sdk/path.zsh.inc' ]; the
 if [ -f '/Users/gilly/dev/tempo-detections/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/gilly/dev/tempo-detections/google-cloud-sdk/completion.zsh.inc'; fi
 
 
+# Configure powerlevel10k zsh theme
+source ~/powerlevel10k/powerlevel10k.zsh-theme
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+
 # This needs to be at the end of the file to measure the time it takes to load
 # zprof
