@@ -80,6 +80,14 @@ alias py='python3'
 alias format_json='pbpaste | jq . | pbcopy'
 alias format_json_sq='pbpaste | sed "s/'"'"'/\"/g" | jq . | pbcopy'
 
+# Print my public IP and copy it to the clipboard
+myip() {
+  local ip
+  ip=$(curl -s ifconfig.me) || { echo "Failed to fetch IP" >&2; return 1; }
+  echo "$ip"
+  printf '%s' "$ip" | pbcopy
+}
+
 # jc = "just commit" - for super fast commits
 alias jc='git c -am "HYCYBH"'
 alias empty_commit='git c -m "empty" --allow-empty && git push'
@@ -246,5 +254,18 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
+
+
+alias claude-personal='CLAUDE_CONFIG_DIR=~/.claude-personal claude'
+
+
 # This needs to be at the end of the file to measure the time it takes to load
 # zprof
+
+# Unity CLI
+if [ -f "/Users/gilly/.unity/env" ]; then . "/Users/gilly/.unity/env"; fi
